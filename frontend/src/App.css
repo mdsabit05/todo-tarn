@@ -1,0 +1,480 @@
+.app {
+  position: relative;
+  min-height: 100vh;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 48px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+/* ── Dot grid background ───────────────────────────────── */
+.dot-grid {
+  position: fixed;
+  inset: 0;
+  background-image: radial-gradient(circle, var(--border-bright) 1px, transparent 1px);
+  background-size: 32px 32px;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+}
+
+/* ── Header ────────────────────────────────────────────── */
+.header {
+  position: relative;
+  z-index: 1;
+  margin-bottom: 32px;
+  animation: fade-down 0.5s ease both;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--text-dim);
+  margin-bottom: 28px;
+}
+
+.sys-label {
+  color: var(--accent);
+  opacity: 0.7;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  margin-bottom: 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.title-line {
+  font-size: clamp(4rem, 12vw, 7.5rem);
+  color: var(--text-bright);
+  display: block;
+}
+
+.accent-line {
+  color: var(--accent);
+  text-shadow: 0 0 40px var(--accent-glow), 0 0 80px var(--accent-dim);
+}
+
+.metrics {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metric-value {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-bright);
+  line-height: 1;
+}
+
+.metric-label {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: var(--text-dim);
+}
+
+.metric-divider {
+  width: 1px;
+  height: 28px;
+  background: var(--border);
+}
+
+.status-pill {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  background: var(--accent-dim);
+  border: 1px solid rgba(0, 229, 160, 0.2);
+  padding: 5px 12px;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--accent);
+}
+
+.pulse-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 0 0 var(--accent-glow); }
+  50% { opacity: 0.5; box-shadow: 0 0 0 5px transparent; }
+}
+
+/* ── Divider ────────────────────────────────────────────── */
+.divider {
+  position: relative;
+  z-index: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--border) 40%, transparent 100%);
+  margin-bottom: 32px;
+  animation: fade-in 0.6s 0.2s ease both;
+}
+
+/* ── Main ───────────────────────────────────────────────── */
+.main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  animation: fade-up 0.5s 0.1s ease both;
+}
+
+/* ── Add form ───────────────────────────────────────────── */
+.add-form {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  margin-bottom: 28px;
+  transition: border-color 0.2s;
+}
+
+.add-form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-dim), inset 0 0 20px var(--accent-dim);
+}
+
+.prompt {
+  padding: 0 14px;
+  font-size: 14px;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+  user-select: none;
+  flex-shrink: 0;
+}
+
+.add-form input {
+  flex: 1;
+  background: none;
+  border: none;
+  outline: none;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.05em;
+  color: var(--text-bright);
+  padding: 15px 0;
+}
+
+.add-form input::placeholder {
+  color: var(--text-dim);
+}
+
+.submit-btn {
+  background: none;
+  border: none;
+  border-left: 1px solid var(--border);
+  padding: 0 22px;
+  height: 100%;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  transition: color 0.15s, background 0.15s;
+  white-space: nowrap;
+  align-self: stretch;
+}
+
+.submit-btn:hover {
+  color: var(--accent);
+  background: var(--accent-dim);
+}
+
+/* ── List header ────────────────────────────────────────── */
+.list-header {
+  display: grid;
+  grid-template-columns: 36px 1fr 56px 32px;
+  gap: 12px;
+  padding: 6px 12px 6px 12px;
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  color: var(--text-dim);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+
+/* ── Todo list ──────────────────────────────────────────── */
+.todo-list {
+  list-style: none;
+}
+
+.todo-item {
+  display: grid;
+  grid-template-columns: 36px 1fr 56px 32px;
+  gap: 12px;
+  align-items: center;
+  padding: 13px 12px;
+  border-bottom: 1px solid var(--border);
+  animation: slide-in 0.3s ease both;
+  transition: background 0.15s;
+}
+
+.todo-item:hover {
+  background: var(--surface);
+}
+
+.todo-item.removing {
+  animation: slide-out 0.32s ease forwards;
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(-8px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-out {
+  from { opacity: 1; transform: translateX(0); max-height: 60px; }
+  to   { opacity: 0; transform: translateX(16px); max-height: 0; padding: 0; }
+}
+
+/* ── Checkbox ───────────────────────────────────────────── */
+.check-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  width: 36px;
+}
+
+.check-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--border-bright);
+  border-radius: 2px;
+  transition: border-color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.todo-item.done .check-box {
+  border-color: var(--accent);
+  background: var(--accent-dim);
+}
+
+.check-btn:hover .check-box {
+  border-color: var(--accent);
+}
+
+/* ── Task text ──────────────────────────────────────────── */
+.todo-text {
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  color: var(--text);
+  line-height: 1.4;
+  transition: color 0.25s;
+  word-break: break-word;
+}
+
+.todo-item.done .todo-text {
+  color: var(--text-dim);
+  text-decoration: line-through;
+  text-decoration-color: var(--text-dim);
+}
+
+/* ── ID badge ───────────────────────────────────────────── */
+.todo-index {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--text-dim);
+  text-align: right;
+}
+
+/* ── Delete button ──────────────────────────────────────── */
+.del-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  padding: 4px;
+  opacity: 0;
+  transition: opacity 0.15s, color 0.15s;
+}
+
+.todo-item:hover .del-btn {
+  opacity: 1;
+}
+
+.del-btn:hover {
+  color: var(--danger);
+}
+
+/* ── Empty / Loading states ─────────────────────────────── */
+.state-msg {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+  text-align: center;
+  padding: 56px 0;
+}
+
+.blink {
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+.footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 48px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--text-dim);
+}
+
+/* ── Entrance animations ────────────────────────────────── */
+@keyframes fade-down {
+  from { opacity: 0; transform: translateY(-12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ── Confirm dialog ─────────────────────────────────────── */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 9, 11, 0.85);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  animation: fade-in 0.15s ease both;
+}
+
+.dialog {
+  background: var(--surface);
+  border: 1px solid var(--danger);
+  box-shadow: 0 0 0 1px rgba(255, 68, 85, 0.1), 0 24px 48px rgba(0, 0, 0, 0.6);
+  width: min(420px, calc(100vw - 40px));
+  animation: dialog-in 0.2s ease both;
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: scale(0.96) translateY(-8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.dialog-header {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dialog-label {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  color: var(--danger);
+}
+
+.dialog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dialog-ref {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  color: var(--text-dim);
+}
+
+.dialog-text {
+  font-size: 14px;
+  letter-spacing: 0.03em;
+  color: var(--text-bright);
+  line-height: 1.4;
+}
+
+.dialog-actions {
+  display: flex;
+}
+
+.dialog-btn {
+  flex: 1;
+  background: none;
+  border: none;
+  padding: 14px;
+  font-family: var(--font-display);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  transition: background 0.15s, color 0.15s;
+}
+
+.dialog-btn.abort {
+  color: var(--text-dim);
+  border-right: 1px solid var(--border);
+}
+
+.dialog-btn.abort:hover {
+  background: var(--border);
+  color: var(--text-bright);
+}
+
+.dialog-btn.confirm {
+  color: var(--danger);
+}
+
+.dialog-btn.confirm:hover {
+  background: rgba(255, 68, 85, 0.1);
+}
+
+/* ── Responsive ─────────────────────────────────────────── */
+@media (max-width: 560px) {
+  .app {
+    padding: 32px 20px 32px;
+  }
+
+  .title-line {
+    font-size: 3.5rem;
+  }
+}
